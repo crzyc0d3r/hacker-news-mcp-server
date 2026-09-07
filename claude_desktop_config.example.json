@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "hacker-news": {
+      "command": "/absolute/path/to/hacker-news-mcp-server/.venv/bin/python",
+      "args": ["/absolute/path/to/hacker-news-mcp-server/server.py"],
+      "env": {
+        "HN_CACHE_TTL": "60"
+      }
+    }
+  }
+}
