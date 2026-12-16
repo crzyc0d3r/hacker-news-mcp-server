@@ -1,8 +1,6 @@
-# hacker-news-mcp-server
+# Hacker News MCP server
 
-A small, production-shaped [Model Context Protocol](https://modelcontextprotocol.io)
-server that gives any MCP client — Claude Desktop, Cursor, an agent
-framework — read access to Hacker News through four tools:
+Give a [Model Context Protocol](https://modelcontextprotocol.io) client read-only access to Hacker News. The server exposes four tools.
 
 | Tool | What it returns |
 |---|---|
@@ -28,20 +26,7 @@ stdio *and* HTTP transports, and an offline test-suite.
 
 ## How it fits together
 
-```mermaid
-flowchart LR
-    C[MCP client<br/>Claude Desktop · Cursor · agent] -- "stdio (spawns server.py)<br/>or streamable-http" --> S
-
-    subgraph S["server.py · MCP server 'hacker-news'"]
-        T1[fetch_top_stories]
-        T2[fetch_best_stories]
-        T3[fetch_new_stories]
-        T4[get_story]
-    end
-
-    T1 & T2 & T3 & T4 --> H[hn_client.py<br/>HackerNewsClient<br/>cache · thread pool · summaries]
-    H -- "GET /v0/{top,best,new}stories.json<br/>GET /v0/item/{id}.json" --> API[(hacker-news.firebaseio.com)]
-```
+![Hacker News MCP server · Architecture and data flow](docs/architecture.svg)
 
 `server.py` registers the four tools on an `MCPServer` (`FastMCP` on
 mcp 1.x — both SDK generations are supported) and picks the transport.
